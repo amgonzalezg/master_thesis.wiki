@@ -2,7 +2,7 @@ The first step is the reconstruction of a phylogenetic tree to see the position 
 
 * [Phylogeny 18S](https://github.com/delCampoLab/notebook/wiki/Phylogeny-18S)
 
-Then, an assembly of the SAGs is done. The scripts for the analysis are available in scripts folder:
+Then, an assembly of the SAGs is done. The scripts for the analysis are available in [scripts folder](https://github.com/amgonzalezg/master_thesis/tree/main/scripts):
 
 # SAGs Pipeline
 
