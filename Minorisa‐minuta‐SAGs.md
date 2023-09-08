@@ -6,7 +6,7 @@ Then, an assembly of the SAGs is done. The scripts for the analysis are availabl
 
 # SAGs Pipeline
 
-Take the samples I need from the principal folder (from /home/ameigonz/MassanaLab/Workplace_Xabi/data/raw):
+Take the samples I need from the principal folder (/home/ameigonz/MassanaLab/Workplace_Xabi/data/raw):
 
 ```
 while read -r file; do cp "$file" /home/ameigonz/MassanaLab/myfile/data/raw; done < /home/ameigonz/MassanaLab/myfile/data/names_to_extract.txt
