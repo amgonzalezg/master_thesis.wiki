@@ -370,3 +370,7 @@ Copy files from remote to local to execute R script in my laptop with RStudio:
 scp -r ameigonz@marbits.cmima.csic.es:/home/ameigonz/MassanaLab/myfile/data/clean/qbt_subset1/all_reports .	#Inside SALAMANDRA
 scp -P 33001 -r albamei@salamandra.cmima.csic.es:all_reports .
 ```
+
+## 11. Join quast-busco-tiara reports 
+
+Open RStudio and preprocess the Quast, BUSCO and Tiara reports generated in last steps with the script reports.R
