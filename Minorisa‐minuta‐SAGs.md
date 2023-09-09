@@ -67,7 +67,7 @@ sbatch scripts/3.1-quast_busco_tiara.sh
 ```
 
 ### BUSCO genes list
-Create [busco_ids.txt](https://drive.google.com/file/d/1BRz8c6BC2iPHxvGIowYooRhgiGVSgMnK/view?usp=sharing) in each SAMPLE (/home/ameigonz/MassanaLab/myfile/data/clean/quast_busco_tiara/busco/${SAMPLE}/run_eukaryota_odb10/busco_sequences):
+Create [busco_ids.txt](https://github.com/amgonzalezg/master_thesis/blob/main/busco_ids.txt) in each SAMPLE (/home/ameigonz/MassanaLab/myfile/data/clean/quast_busco_tiara/busco/${SAMPLE}/run_eukaryota_odb10/busco_sequences):
 ```
 nano
 ```
@@ -258,7 +258,7 @@ scp -P 33001 -r albamei@salamandra.cmima.csic.es:all_reports .
 
 ## 9. Co-assembly of the subset (15 out of 24 SAGs)
 
-Make [samples.txt](https://drive.google.com/file/d/1CaWFOezT5eX0cJoK7wJCogjGDyVB1QQg/view?usp=drive_link) with the subset of SAGs (inside data/clean/coassembly_subset):
+Make [samples.txt](https://github.com/amgonzalezg/master_thesis/blob/main/samples.txt.txt) with the subset of SAGs (inside data/clean/coassembly_subset):
 ```
 nano samples.txt
 ```
