@@ -1,16 +1,14 @@
-To build the phylogenetic tree perform the following commands (substitute NAME with the name of your project): 
+To build the phylogenetic tree perform the following commands: 
 
 # 1. Preliminaries
 
 ```
-mkdir NAME/data NAME/analysis NAME/scripts
+mkdir tree/data tree/analysis tree/scripts
 ```
 
-## 1.1 Download initial FASTA files from Drive folder: 
+## 1.1 Download initial FASTA files from [phylogeny18S/data](https://github.com/amgonzalezg/master_thesis/tree/main/phylogeny18S/data): 
 
 The inital files are query.fa, frame.fa and outgroup.fa.fas
-
-https://drive.google.com/drive/folders/1PEmV2jZ3BcI41YKpzMlBSXhTKz7Dolxp?usp=share_link
 
 ## 1.2 Remove environmental sequences
 
@@ -19,10 +17,7 @@ https://drive.google.com/drive/folders/1PEmV2jZ3BcI41YKpzMlBSXhTKz7Dolxp?usp=sha
 ```
 cat data/frame.fa data/outgroup.fa.fas > data/frame_outgroup.fa
 ```
-### Isolate sequences which are going to be eliminated in a .txt (two options):
-
-1. Download from https://drive.google.com/drive/folders/1PEmV2jZ3BcI41YKpzMlBSXhTKz7Dolxp?usp=share_link the file eliminated.txt.
-1. Create your own file with IDs of sequence to be eliminated.
+Isolate sequences which are going to be eliminated in a .txt:
 
 ### Count numbers of sequences in frame_outgroup.fa:
 To see the initial number. 
@@ -43,8 +38,6 @@ The number should decreased.
 
 ## 1.3 Join missing species in one file
 
-From https://drive.google.com/drive/folders/1PEmV2jZ3BcI41YKpzMlBSXhTKz7Dolxp download Bigelowiella_longifila.fasta, Bigelowiella_natans.fasta and Norrisiella_sphaerica.fasta in data folder.  
-
 ```
 cat data/Bigelowiella_longifila.fasta data/Bigelowiella_natans.fasta data/Norrisiella_sphaerica.fasta > analysis/missing_sequences.fa
 ```
@@ -56,19 +49,19 @@ cat analysis/frame_outgroup_eliminated.fa analysis/missing_sequences.fa > data/f
 ```
 # 2. usearch clustering frame_outgroup_eliminated2.fa
 ```
-vsearch -sortbylength data/frame_outgroup_eliminated2.fa -output analysis/NAME.sorted.fa -minseqlength 64
-vsearch -cluster_smallmem analysis/NAME.sorted.fa -id 0.99 -centroids analysis/NAME.clustered.fa -uc analysis/NAME.clustered.uc
+vsearch -sortbylength data/frame_outgroup_eliminated2.fa -output analysis/tree.sorted.fa -minseqlength 64
+vsearch -cluster_smallmem analysis/tree.sorted.fa -id 0.99 -centroids analysis/tree.clustered.fa -uc analysis/tree.clustered.uc
 ```
 
 Join cluster + query.fa:
 
 ```
-cat data/query.fa >> analysis/NAME.clustered.fa 
+cat data/query.fa >> analysis/tree.clustered.fa 
 ```
 			
 # 3. Align these sequences using online mafft 
 ```
-mafft --auto analysis/NAME.clustered.fa > analysis/NAME.aligned.fa
+mafft --auto analysis/tree.clustered.fa > analysis/tree.aligned.fa
 ```
 
 # 4. Check your alignment using AliView or SeaView
@@ -78,7 +71,7 @@ aliview
 
 # 5. Remove hypervariable using trimal
 ```
-trimal -in analysis/NAME.aligned.fa -out analysis/NAME.trim.fa -gt 0.3 -cons 30 
+trimal -in analysis/tree.aligned.fa -out analysis/tree.trim.fa -gt 0.3 -cons 30 
 ```
 	
 # 6. Check your alignment using AliView or SeaView
@@ -88,7 +81,7 @@ aliview
 	
 # 7. Build the tree using fasttree
 ```
-fasttree -gtr -nt analysis/NAME.trim.fa > analysis/NAME_fasttree.tre 	#Unthreaded
+fasttree -gtr -nt analysis/tree.trim.fa > analysis/tree_fasttree.tre 	
 ```
 	
 Check the tree:
@@ -99,5 +92,5 @@ figtree
 # 8. Build the tree using RaxML
 ```
 cd analysis		#The following command cannot present the character "/", so we must go into the folder
-raxmlHPC-PTHREADS-SSE3 -T 3 -m GTRCAT -p 31415 -x 20398 -d -f a -N 1000 -n NAME_raxML.tre -s NAME.trim.fa
+raxmlHPC-PTHREADS-SSE3 -T 3 -m GTRCAT -p 31415 -x 20398 -d -f a -N 1000 -n tree_raxML.tre -s tree.trim.fa
 ```
