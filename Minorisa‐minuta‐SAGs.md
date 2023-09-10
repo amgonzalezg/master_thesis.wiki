@@ -6,7 +6,7 @@ Then, an assembly of the SAGs is done. The path inside parenthesis indicate wher
 
 # SAGs Pipeline
 
-Go into MARBITS:
+All data is available in MARBITS. To access through MARBITS:
 ```
 ssh albamei@salamandra.cmima.csic.es -p 33001
 ssh ameigonz@marbits.cmima.csic.es
